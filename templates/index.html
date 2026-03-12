@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Previsão de Evasão Escolar</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
+        form { max-width: 500px; }
+        div { margin-bottom: 10px; }
+        label { display: inline-block; width: 200px; }
+        select, input { width: 200px; }
+        button { margin-top: 20px; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Formulário de Dados do Aluno</h2>
+    <form action="/predict" method="post">
+        <div><label>Idade:</label> <input type="number" name="idade" required></div>
+        
+        <div>
+            <label>Gênero:</label>
+            <select name="genero">
+                <option value="Feminino">Feminino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Estado Civil:</label>
+            <select name="estado_civil">
+                <option value="Solteiro">Solteiro</option>
+                <option value="Casado">Casado</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Escola Ensino Médio:</label>
+            <select name="tipo_escola_ensino_medio">
+                <option value="Pública">Pública</option>
+                <option value="Privada">Privada</option>
+            </select>
+        </div>
+
+        <div><label>Nota ENEM:</label> <input type="number" name="nota_enem" required></div>
+        <div><label>Renda Familiar:</label> <input type="number" step="0.01" name="renda_familiar" required></div>
+
+        <div>
+            <label>Possui Bolsa?</label>
+            <select name="bolsa_estudos">
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Mora com a Família?</label>
+            <select name="mora_com_familia">
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Situação de Trabalho:</label>
+            <select name="trabalha">
+                <option value="Não trabalha">Não trabalha</option>
+                <option value="Meio período">Meio período</option>
+                <option value="Período integral">Período integral</option>
+            </select>
+        </div>
+
+        <div><label>Horas Estudo/Semana:</label> <input type="number" name="horas_estudo_semanal" required></div>
+
+        <div>
+            <label>Tem Computador?</label>
+            <select name="tem_computador">
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+            </select>
+        </div>
+
+        <div><label>Distância Campus (km):</label> <input type="number" step="0.1" name="distancia_campus_km" required></div>
+
+        <div>
+            <label>Assistência Estudantil?</label>
+            <select name="recebe_assistencia_estudantil">
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+            </select>
+        </div>
+
+        <div>
+            <label>1ª Opção de Curso?</label>
+            <select name="primeira_opcao_curso">
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+            </select>
+        </div>
+
+        <button type="submit">Realizar Previsão</button>
+    </form>
+</body>
+</html>
